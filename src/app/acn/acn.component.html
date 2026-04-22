@@ -1,0 +1,15 @@
+<div class="max-w-[650px] mx-auto relative translate-y-1/2 p-4">
+    <form (ngSubmit)="onSubmit()" class="flex flex-col gap-2">
+        <input class="p-2 border border-gray-300 rounded-md" type="text" name="enteredAcn" placeholder="ACN Number"
+            (ngModelChange)="onEnteredAcnChange()" [(ngModel)]="enteredAcn" />
+
+        <div *appMessage="isValid === 'valid'">
+            <span class="success-icon">✅</span> Valid ACN!
+        </div>
+        <div *appMessage="isValid === 'invalid'">
+            <span class="error-icon">❌</span> Invalid ACN!
+        </div>
+        
+        <button class="bg-blue-500 text-white p-2 rounded-md" type="submit">Submit</button>
+    </form>
+</div>
