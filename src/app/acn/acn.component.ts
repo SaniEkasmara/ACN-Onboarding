@@ -13,10 +13,20 @@ type Status = 'valid' | 'invalid' | 'idle';
 })
 
 export class AcnComponent {
-  private MULTIPLIERS = [8, 7, 6, 5, 4, 3, 2, 1];
-  private MODULO = 10;
   enteredAcn = '';
   isValid: Status = 'idle';
+
+  private MULTIPLIERS = [8, 7, 6, 5, 4, 3, 2, 1];
+  private MODULO = 10;
+
+
+  validateAcnInput(raw: string): Status {
+    const normalizedAcn = raw.replace(/\s/g, "");
+
+    if (!/^\d{9}$/.test(normalizedAcn)) return 'invalid'
+
+    return this.validateAcn(normalizedAcn);
+  }
 
   validateAcn(normalizedAcn: string) {
     let total = 0;
@@ -39,14 +49,6 @@ export class AcnComponent {
     remainder = 10 - (total % this.MODULO);
 
     return remainder === 10 ? lastCharacter === '0' ? 'valid' : 'invalid' : remainder === parseInt(lastCharacter) ? 'valid' : 'invalid';
-  }
-
-  validateAcnInput(raw: string): Status {
-    const normalizedAcn = raw.replace(/\s/g, "");
-
-    if (!/^\d{9}$/.test(normalizedAcn)) return 'invalid'
-
-    return this.validateAcn(normalizedAcn);
   }
 
   onSubmit() {
