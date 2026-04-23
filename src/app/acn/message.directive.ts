@@ -1,9 +1,12 @@
 import {
+  DestroyRef,
   Directive,
+  effect,
   inject,
+  input,
   Input,
   TemplateRef,
-  ViewContainerRef
+  ViewContainerRef,
 } from '@angular/core';
 
 @Directive({
@@ -11,15 +14,21 @@ import {
   standalone: true,
 })
 export class MessageDirective {
-  @Input({ alias: 'appMessage' })
+  private readonly viewContainer = inject(ViewContainerRef);
+  private readonly templateRef = inject(TemplateRef<unknown>);
+  private readonly destroyRef = inject(DestroyRef);
+  
+  status = input(false, { alias: 'appMessage' });
+  constructor() {
+    const effectInstance = effect(() => {
+      this.viewContainer.clear();
+      if (this.status()) {
+        this.viewContainer.createEmbeddedView(this.templateRef);
+      }
+    });
 
-  private containerRef = inject<ViewContainerRef>(ViewContainerRef)
-  private templateRef = inject<TemplateRef<unknown>>(TemplateRef)
-
-  set appMessage(show: boolean) {
-    this.containerRef.clear();
-    if (show) {
-      this.containerRef.createEmbeddedView(this.templateRef);
-    }
+    this.destroyRef.onDestroy(() => {
+      effectInstance.destroy();
+    });
   }
 }
