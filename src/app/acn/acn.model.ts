@@ -1,0 +1,1 @@
+export type Status = 'uncheck' | 'valid' | 'invalid';
