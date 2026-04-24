@@ -1,12 +1,11 @@
 import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { MessageDirective } from './message.directive';
 import { Status } from './acn.model';
 import { AcnService } from './acn.service';
 
 @Component({
   selector: 'app-acn',
-  imports: [FormsModule, MessageDirective],
+  imports: [FormsModule],
   templateUrl: './acn.component.html',
   styleUrl: './acn.component.css',
   standalone: true,
@@ -14,16 +13,16 @@ import { AcnService } from './acn.service';
 
 export class AcnComponent {
   enteredAcn = '';
-  isValid: Status = 'idle';
+  checkingStatus: Status = 'uncheck';
 
   private acnService = inject(AcnService);
 
   onSubmit() {
     const status = this.acnService.validateAcnInput(this.enteredAcn);
-    this.isValid = status;
+    this.checkingStatus = status;
   }
 
   onEnteredAcnChange() {
-    this.isValid = 'idle';
+    this.checkingStatus = 'uncheck';
   }
 }

@@ -3,13 +3,16 @@
         <input class="p-2 border border-gray-300 rounded-md" type="text" name="enteredAcn" placeholder="ACN Number"
             (ngModelChange)="onEnteredAcnChange()" [(ngModel)]="enteredAcn" />
 
-        <div *appMessage="isValid === 'valid'">
+        @if(checkingStatus !== 'uncheck') {
+        <div class="message">
+            @if (checkingStatus === 'valid') {
             <span class="success-icon">✅</span> Valid ACN!
-        </div>
-        <div *appMessage="isValid === 'invalid'">
+            } @else if (checkingStatus === 'invalid') {
             <span class="error-icon">❌</span> Invalid ACN!
+            }
         </div>
-        
+        }
+
         <button class="bg-blue-500 text-white p-2 rounded-md" type="submit">Submit</button>
     </form>
 </div>

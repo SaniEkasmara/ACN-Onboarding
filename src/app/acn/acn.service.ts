@@ -5,9 +5,8 @@ import { Status } from './acn.model';
   providedIn: 'root',
 })
 export class AcnService {
-  private MULTIPLIERS = [8, 7, 6, 5, 4, 3, 2, 1];
   private MODULO = 10;
-  
+
   validateAcnInput(raw: string): Status {
     const normalizedAcn = raw.replace(/\s/g, "");
 
@@ -31,7 +30,7 @@ export class AcnService {
         return acc;
       }
 
-      return acc + parseInt(char) * this.MULTIPLIERS[index];
+      return acc + parseInt(char) * (8 - index);
     }, 0);
 
     remainder = 10 - (total % this.MODULO);

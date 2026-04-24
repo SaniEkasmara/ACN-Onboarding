@@ -1,1 +1,1 @@
-export type Status = 'valid' | 'invalid' | 'idle';
+export type Status = 'uncheck' | 'valid' | 'invalid';
